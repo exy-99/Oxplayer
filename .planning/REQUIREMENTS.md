@@ -7,7 +7,7 @@
 
 ### Foundation
 
-- [ ] **FOUND-01**: Repo scaffold with MIT license, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue/PR templates
+- [x] **FOUND-01**: Repo scaffold with MIT license, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue/PR templates
 - [ ] **FOUND-02**: Theme engine — tokens, Context, primitives (ThemedText, ThemedButton, ThemedCard, ThemedIcon), 3 built-in themes (light/dark/AMOLED)
 - [ ] **FOUND-03**: Project structure — `features/` + `ui/variants/` + `core/platform/` + `core/database/`
 - [ ] **FOUND-04**: WatermelonDB schema + MMKV setup (50+ column schema, lazy queries, batch inserts, migrations)
@@ -59,50 +59,50 @@
 
 ### Out of Scope
 
-| Feature | Reason |
-|---------|--------|
-| **Banner ads** | Conflicts with MIT open-source mission; AGENTS.md invariants ("no telemetry by default", "privacy-first"); defer to post-v1; explicitly not in v1 |
-| **Real-time music streaming** | Fundamentally incompatible with "offline-first" core value; requires backend infra; network dependency; contradicts core mission |
-| **OAuth social login (v1)** | Adds account dependency; contradicts "no accounts required" core value; auth surface area; defer to post-v1 if community features needed |
-| **Video playback** | Outside audio-focused domain; bloats scope; not core to music-playback value |
-| **In-app purchases (consumable credits)** | IAP complexity; receipt validation; Play Store/App Store review; defer to post-v1 freemium gate; v1 is fully free |
-| **Shuffle-only mode (no repeat)** | Arbitrary limitation; users expect both shuffle and repeat; no artificial restrictions in v1 |
-| **10-band parametric EQ in v1** | Native Android audiofx bridge feasibility spike; post-v1; not in v1 scope |
-| **Auto-tagging beyond MusicBrainz** | MusicBrainz API + custom matcher sufficient for v1; more exhaustive auto-tagging post-v1 |
-| **Wear OS, iOS widgets, CarPlay** | Separate native modules; post-v1.0; not in v1 scope |
-| **Folder watch / auto-sync on iOS** | iOS sandbox makes auto-scan impossible; manual import only; UX redesign needed; post-v1 |
+| Feature                                   | Reason                                                                                                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Banner ads**                            | Conflicts with MIT open-source mission; AGENTS.md invariants ("no telemetry by default", "privacy-first"); defer to post-v1; explicitly not in v1 |
+| **Real-time music streaming**             | Fundamentally incompatible with "offline-first" core value; requires backend infra; network dependency; contradicts core mission                  |
+| **OAuth social login (v1)**               | Adds account dependency; contradicts "no accounts required" core value; auth surface area; defer to post-v1 if community features needed          |
+| **Video playback**                        | Outside audio-focused domain; bloats scope; not core to music-playback value                                                                      |
+| **In-app purchases (consumable credits)** | IAP complexity; receipt validation; Play Store/App Store review; defer to post-v1 freemium gate; v1 is fully free                                 |
+| **Shuffle-only mode (no repeat)**         | Arbitrary limitation; users expect both shuffle and repeat; no artificial restrictions in v1                                                      |
+| **10-band parametric EQ in v1**           | Native Android audiofx bridge feasibility spike; post-v1; not in v1 scope                                                                         |
+| **Auto-tagging beyond MusicBrainz**       | MusicBrainz API + custom matcher sufficient for v1; more exhaustive auto-tagging post-v1                                                          |
+| **Wear OS, iOS widgets, CarPlay**         | Separate native modules; post-v1.0; not in v1 scope                                                                                               |
+| **Folder watch / auto-sync on iOS**       | iOS sandbox makes auto-scan impossible; manual import only; UX redesign needed; post-v1                                                           |
 
 ### Traceability
 
-| Requirement | Phase | Status |
-|-------------|-------|--------|
-| FOUND-01 | Phase 0 | Pending |
-| FOUND-02 | Phase 0 | Pending |
-| FOUND-03 | Phase 0 | Pending |
-| FOUND-04 | Phase 0 | Pending |
-| FOUND-05 | Phase 1 | Pending |
-| FOUND-05 | Phase 1 | Pending |
-| FOUND-06 | Phase 1 | Pending |
-| FOUND-07 | Phase 2 | Pending |
-| FOUND-08 | Phase 2 | Pending |
-| PLAY-01 | Phase 1 | Pending |
-| PLAY-02 | Phase 1 | Pending |
-| PLAY-03 | Phase 1 | Pending |
-| PLAY-04 | Phase 1 | Pending |
-| PLAY-05 | Phase 1 | Pending |
-| PLAY-06 | Phase 2 | Pending |
-| LIB-01 | Phase 2 | Pending |
-| LIB-02 | Phase 2 | Pending |
-| LIB-03 | Phase 2 | Pending |
-| THEME-01 | Phase 1 | Pending |
-| THEME-02 | Phase 1 | Pending |
-| THEME-03 | Phase 1 | Pending |
-| STATE-01 | Phase 1 | Pending |
-| STATE-02 | Phase 1 | Pending |
+| Requirement | Phase   | Status  |
+| ----------- | ------- | ------- |
+| FOUND-01    | Phase 0 | Complete |
+| FOUND-02    | Phase 0 | Pending |
+| FOUND-03    | Phase 0 | Pending |
+| FOUND-04    | Phase 0 | Pending |
+| FOUND-05    | Phase 1 | Pending |
+| FOUND-05    | Phase 1 | Pending |
+| FOUND-06    | Phase 1 | Pending |
+| FOUND-07    | Phase 2 | Pending |
+| FOUND-08    | Phase 2 | Pending |
+| PLAY-01     | Phase 1 | Pending |
+| PLAY-02     | Phase 1 | Pending |
+| PLAY-03     | Phase 1 | Pending |
+| PLAY-04     | Phase 1 | Pending |
+| PLAY-05     | Phase 1 | Pending |
+| PLAY-06     | Phase 2 | Pending |
+| LIB-01      | Phase 2 | Pending |
+| LIB-02      | Phase 2 | Pending |
+| LIB-03      | Phase 2 | Pending |
+| THEME-01    | Phase 1 | Pending |
+| THEME-02    | Phase 1 | Pending |
+| THEME-03    | Phase 1 | Pending |
+| STATE-01    | Phase 1 | Pending |
+| STATE-02    | Phase 1 | Pending |
 
 **Coverage:** v1 requirements: 24 total; Mapped to phases: 24; Unmapped: 0 ✓
 
 ---
 
 **Requirements defined:** 2026-12-15  
-**Last updated:** 2026-12-15 after initialization  
+**Last updated:** 2026-12-15 after initialization
