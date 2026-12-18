@@ -125,52 +125,62 @@ oxplayer/
 ## Directory Purposes
 
 **`src/core/`:**
+
 - Platform-agnostic foundation shared across all UI variants
 - Theme system, platform abstraction, WatermelonDB schema, MMKV storage, shared hooks
 - Zero UI imports — pure business logic and utilities
 
 **`src/features/`:**
+
 - Business logic: hooks, services, types
 - Strict rule: MUST NOT import from `ui/`
 - Each feature module is independently testable and swappable
 - Sub-modules: library, playback, playlists, lyrics, stats, monetization
 
 **`src/ui/variants/default/`:**
+
 - Presentation layer: components, screens, navigation
 - Imports features (hooks and services); never the reverse
 - Swappable: contributors add new variants without touching `features/`
 - MVP: `default/` variant only; future: `minimal/`, `classical/`, `dj/`
 
 **`android/`:**
+
 - Bare Gradle workflow (no Expo)
 - AndroidManifest.xml, MainActivity.kt, MainApplication.kt
 - Gradle properties: minSdk 23, compile/target 34, Kotlin 1.9.22, Hermes on, New Arch off
 - Application ID: `com.oxplayer`
 
 **`ios/`:**
+
 - Xcode project (CocoaPods-managed)
 - Present but never exercised on this Linux build host
 - iOS sandbox makes auto-scan impossible; manual import only
 
 **`assets/`:**
+
 - Fonts, app icons, static images used in UI
 
 **`docs/`:**
+
 - All markdown documentation (architecture, contributing, theming, audio engineering, attribution)
 - ATTRIBUTION.md records provenance for every external dependency
 
 **`android/` and `ios/`:**
+
 - Native build configurations; not source-mapped in this workflow
 
 ## Key File Locations
 
 **Entry Points:**
+
 - `index.js` — RN bootstrap, AppRegistry.registerComponent
 - `App.tsx` — ThemeProvider + RootNavigator
 - `android/app/src/main/java/com/oxplayer/MainActivity.kt` — Android entry
 - `ios/Oxplayer/AppDelegate.mm` — iOS entry
 
 **Configuration:**
+
 - `package.json` — scripts, dependencies, engines
 - `tsconfig.json` — TypeScript strict mode, extends @react-native
 - `.eslintrc.js` — extends @react-native; lint rules
@@ -182,23 +192,27 @@ oxplayer/
 - `Gemfile` — Ruby version + CocoaPods bounds
 
 **Core Logic:**
+
 - `src/features/playback/services/trackPlayer.ts` — RNTP v4 wrapper
 - `src/core/database/schema.ts` — WatermelonDB schema (50+ columns)
 - `src/core/storage/mmkv.ts` — MMKV instance + keys
 - `src/features/library/services/scanner.ts` — Recursive scan + MediaStore hybrid
 
 **Testing:**
+
 - `__tests__/App.test.tsx` — stock RN test (renders correctly)
 - `npm test` — Jest run
 - `npm run lint` — ESLint
 - `npx tsc --noEmit` — Typecheck
 
 **Documentation:**
+
 - `build_plan.md` — Master project document (stack decisions, phases, risks)
 - `features.md` — Feature tiers (MVP #1–11, Phase 2 #12–24, Phase 3 #25–34, Phase 4 #35–40)
 - `AGENTS.md` — Local commands, invariants, boundaries
 
 **Special:**
+
 - `design.md` — 0 bytes (empty); no visual direction captured
 - `THIRD_PARTY_NOTICES.md` — Dependency license attributions
 - `ATTRIBUTION.md` — Exact source revisions, files consulted, reuse method
@@ -206,6 +220,7 @@ oxplayer/
 ## Naming Conventions
 
 **Files:**
+
 - kebab-case.ts for service modules (e.g., `metadata.ts`, `scanner.ts`)
 - PascalCase.tsx for React components (e.g., `SongRow.tsx`, `NowPlayingScreen.tsx`)
 - camelCase for hooks (e.g., `usePlayer.ts`, `useQueue.ts`, `useEqualizer.ts`)
@@ -214,6 +229,7 @@ oxplayer/
 - Config: `.xxxrc.js` or `.xxx.json`
 
 **Directories:**
+
 - `src/core/` — core foundation (singleton-like, imported everywhere)
 - `src/features/` — feature business logic (plural, one per domain)
 - `src/ui/variants/default/` — UI variant (singular "default" as MVP)
@@ -223,6 +239,7 @@ oxplayer/
 - `android/` / `ios/` — native build folders
 
 **Special Patterns:**
+
 - `index.ts` re-exports public API from each directory barrel
 - `ErrorBoundary.tsx` shared component (ui/shared)
 - `ThemeContext.tsx` + token files in `tokens/` subdirectory
@@ -230,5 +247,5 @@ oxplayer/
 
 ---
 
-*Structure analysis: 2026-12-15*
-*Update when directory structure changes*
+_Structure analysis: 2026-12-15_
+_Update when directory structure changes_

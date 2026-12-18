@@ -64,14 +64,14 @@ This project originates from the Oxplayer open-source music player initiative, b
 
 ## Key Decisions
 
-| Decision | Rationale | Outcome |
-|----------|-----------|---------|
-| RN 0.74.5 pinned + New Arch off | RNTP v4 is frozen; v5 commercial (€999/yr) and API-incompatible; New Architecture required by RN 0.76+ | Stable audio stack; v4 gaps (EQ, crossfade) need native bridge either way |
-| `react-native-track-player` v4.1.2 exact | Per `build_plan.md` §2: v4 is Apache-2.0 perpetual; v5 free only for personal/academic use; this project may ship commercially (one-time unlock) | Avoids €999/yr fee; v4 gaps addressed via native bridge |
-| WatermelonDB + MMKV | WatermelonDB: 50k+ rows lazy loading, observable queries, batch inserts; MMKV: sync keys, persistence across restarts | Complementary: DB for library, KV for settings/queue position |
-| No ads, no telemetry in v1 | Matches MIT open-source mission; AGENTS.md invariants ("privacy-first", "no telemetry"); `build_plan.md` freemium gate deferred | Clean story for contributors and users; monetization post-v1 |
-| `features/` never imports `ui/` | Enables swappable UI variants; contributors add new UI without touching feature logic | Architecture cost ~zero now; prevents UI-lockin |
-| Governance docs only in v1 (no CI) | `AGENTS.md` says "No CI, no pre-commit hooks"; `build_plan.md` Phase 0 is future goal | Lower initial overhead; CI can be added post-v1 without breaking invariants |
-| `design.md` empty → decide visual direction later | No design brief available at init; UI-SPEC generated at `/gsd-ui-phase 1` | Avoids design-blocker; can choose direction at phase transition |
+| Decision                                          | Rationale                                                                                                                                        | Outcome                                                                     |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| RN 0.74.5 pinned + New Arch off                   | RNTP v4 is frozen; v5 commercial (€999/yr) and API-incompatible; New Architecture required by RN 0.76+                                           | Stable audio stack; v4 gaps (EQ, crossfade) need native bridge either way   |
+| `react-native-track-player` v4.1.2 exact          | Per `build_plan.md` §2: v4 is Apache-2.0 perpetual; v5 free only for personal/academic use; this project may ship commercially (one-time unlock) | Avoids €999/yr fee; v4 gaps addressed via native bridge                     |
+| WatermelonDB + MMKV                               | WatermelonDB: 50k+ rows lazy loading, observable queries, batch inserts; MMKV: sync keys, persistence across restarts                            | Complementary: DB for library, KV for settings/queue position               |
+| No ads, no telemetry in v1                        | Matches MIT open-source mission; AGENTS.md invariants ("privacy-first", "no telemetry"); `build_plan.md` freemium gate deferred                  | Clean story for contributors and users; monetization post-v1                |
+| `features/` never imports `ui/`                   | Enables swappable UI variants; contributors add new UI without touching feature logic                                                            | Architecture cost ~zero now; prevents UI-lockin                             |
+| Governance docs only in v1 (no CI)                | `AGENTS.md` says "No CI, no pre-commit hooks"; `build_plan.md` Phase 0 is future goal                                                            | Lower initial overhead; CI can be added post-v1 without breaking invariants |
+| `design.md` empty → decide visual direction later | No design brief available at init; UI-SPEC generated at `/gsd-ui-phase 1`                                                                        | Avoids design-blocker; can choose direction at phase transition             |
 
-*Last updated: 2026-12-15 after initialization*
+_Last updated: 2026-12-15 after initialization_

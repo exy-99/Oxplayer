@@ -9,7 +9,7 @@
 
 - [x] **FOUND-01**: Repo scaffold with MIT license, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue/PR templates
 - [ ] **FOUND-02**: Theme engine — tokens, Context, primitives (ThemedText, ThemedButton, ThemedCard, ThemedIcon), 3 built-in themes (light/dark/AMOLED)
-- [ ] **FOUND-03**: Project structure — `features/` + `ui/variants/` + `core/platform/` + `core/database/`
+- [x] **FOUND-03**: Project structure — `features/` + `ui/variants/` + `core/platform/` + `core/database/`
 - [ ] **FOUND-04**: WatermelonDB schema + MMKV setup (50+ column schema, lazy queries, batch inserts, migrations)
 - [ ] **FOUND-05**: Audio core — RNTP v4 Setup, single track playback, background audio, queue persistence, audio focus
 - [ ] **FOUND-06**: Document picker + manual import — User picks folder/files via document picker; no auto-scan on iOS
@@ -78,7 +78,7 @@
 | ----------- | ------- | ------- |
 | FOUND-01    | Phase 0 | Complete |
 | FOUND-02    | Phase 0 | Pending |
-| FOUND-03    | Phase 0 | Pending |
+| FOUND-03    | Phase 0 | Complete |
 | FOUND-04    | Phase 0 | Pending |
 | FOUND-05    | Phase 1 | Pending |
 | FOUND-05    | Phase 1 | Pending |

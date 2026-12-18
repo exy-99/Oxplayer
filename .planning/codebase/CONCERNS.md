@@ -5,42 +5,49 @@
 ## Tech Debt
 
 **react-native-track-player v4.1.2 is frozen upstream (EOL risk):**
+
 - Issue: v4.1.2 is the final v4 release; all development moved to v5 (`@rntp/player`) under dual license: free for personal/academic use only; €999/yr for revenue-generating apps. This project is MIT-licensed and may ship commercially (one-time unlock), which would trigger the €999 fee.
 - Files: `build_plan.md` §2 (Stack decisions), `features.md` (MVP features depend on RNTP), `build_plan.md` §4 (Phase 4 EQ/crossfade need native bridge regardless)
 - Impact: If app ever generates revenue (IAP, Play Store), license fee applies. v4 gaps (EQ, crossfade) need native bridge either way; vendor the v4 source into `vendor/react-native-track-player/` if a device/OS bug needs a fix.
 - Fix approach: Pin to 4.1.2 permanently; if/when v5 becomes viable (post-v1.0, non-revenue), migrate. Record license in `docs/ATTRIBUTION.md`. Keep native surface thin (`trackPlayer.ts`) so a future swap stays contained.
 
 **Conflicting monetization docs:**
+
 - Issue: `features.md` says "banner ads (opt-in)" + "cut below #15"; `build_plan.md` §1 says freemium + one-time IAP; `AGENTS.md` invariants say "no ads, no telemetry"; `build_plan.md` §13 Definition of Done says "no hardcoded strings" + "privacy-first; attracts privacy-conscious users/contributors".
 - Files: `features.md` (feature tiers), `build_plan.md` §1 (freemium gate), `AGENTS.md` (invariants: no telemetry, privacy-first), `build_plan.md` §13 (Definition of Done)
 - Impact: Unclear v1 direction on monetization. If ads go in, conflicts with MIT/open-source mission and AGENTS.md invariants. If IAP goes in, conflicts with `features.md` "banner ads, opt-in" and cuts below #15. If nothing, `features.md` expectations not met.
 - Fix approach: Decision needed before v1 scoping. Recommendation: No monetization in v1 (free & open source, matching AGENTS.md invariants). Defer IAP/ads to post-v1 milestone. Update `features.md` to reflect "no ads, no paywall in v1". Remove "banner ads" from `features.md` free-tier row.
 
 **`design.md` is empty (0 bytes):**
+
 - Issue: No visual direction captured; roadmap has no UI contract; `/gsd-ui-phase` cannot produce a UI-SPEC without a design brief.
 - Files: `design.md` (0 bytes at repo root)
 - Impact: UI work proceeds without constraints; risk of rework when design arrives; `/gsd-ui-phase` has no target to aim at.
 - Fix approach: Designate visual direction early. Options: (a) "Dark-first Material" per build_plan §7 token model, (b) "Apple Music-inspired" using CodeWithGionatha as inspiration only, original assets, (c) "Decide later" — but this delays UI phase. Recommend: Choose (a) Dark-first Material as default; write UI-SPEC at `/gsd-ui-phase 1`.
 
 **No CI configured; lint/tsc/jest run manually:**
+
 - Issue: `AGENTS.md` says "No CI, no pre-commit hooks"; `build_plan.md` §0 says CI is a Phase 0 deliverable; these are in conflict. Currently only `npm run lint`, `npx tsc --noEmit`, `npm test` are run manually.
 - Files: `AGENTS.md` (No CI, no pre-commit hooks), `build_plan.md` §0 (Phase 0: CI/CD), `package.json` scripts (android, ios, start, lint, test)
 - Impact: No automated PR validation; bugs reach main branch more easily; contributor onboarding harder (no `git clone → npm install → npx react-native run-android` + CI pass guarantee).
 - Fix approach: Document the deliberate choice: "No CI in v1 — matches AGENTS.md; manual verification only." If CI is desired, it must be added as a post-v1 improvement and `AGENTS.md` amended. Do not add CI now — it would require amending `AGENTS.md` invariants.
 
 **Android scoped storage differences across API levels:**
+
 - Issue: minSdk is 23 (Android 6.0), but READ_MEDIA_AUDIO behaves differently across API 29/30/33/34. API 29 needs `requestLegacyExternalStorage="true"`; API 30+ uses MediaStore + READ_MEDIA_AUDIO; API 33+ adds DocumentPicker for user folders. The RN template's AndroidManifest only has INTERNET permission; storage permissions must be requested at runtime.
 - Files: `android/manifest/AndroidManifest.xml` (INTERNET only; no storage permissions), `build_plan.md` §8 (Permissions), `build_plan.md` §9 (iOS Port)
 - Impact: App crashes on import if permissions not granted; users confused by permission prompts; scan works differently per API level.
 - Fix approach: Document the permission model in `build_plan.md` §8; implement runtime permission request in `src/core/platform/permissions.ts`; test on API 29, 30, 33, 34; add `android.permission.POST_NOTIFICATIONS` if targeting Android 13+; keep DocumentPicker fallback for all levels.
 
 **WatermelonDB migration discipline:**
+
 - Issue: `build_plan.md` §13 Definition of DoD requires "Write migrations for every schema change; test upgrade path"; but initial schema has 50+ columns with no migration plan beyond v1.0. WatermelonDB migrations are versioned; each schema change needs a migration file; upgrading from v1 to v2 must be tested.
 - Files: `src/core/database/schema.ts` (50+ columns), `build_plan.md` §13 (Definition of Done), `build_plan.md` §4 (Phase 3: Now Playing UX may add columns)
 - Impact: Schema evolution breaks user libraries; data loss on upgrade; hard to add features that change DB structure.
 - Fix approach: Write migration files for every schema change; test upgrade path with `watermelondb-cli migrate`; document migration strategy in `docs/architecture.md`; keep initial schema stable for v1; add columns via migrations, not direct schema edits.
 
 **Licensing contamination risk: Auxio (GPL-3.0) and m-inan (no license):**
+
 - Issue: `build_plan.md` §5 explicitly states: "Never copy, translate, port, or derive from source code, layouts, tests, strings, assets, or constants from Auxio (GPL-3.0) or m-inan (no license file)." AGENTS.md invariants say "No code from Auxio or m-inan." But public behavior/README may identify requirements. The feature provenance matrix lists these as concept references only.
 - Files: `build_plan.md` §5 (feature provenance matrix), `build_plan.md` §4 (Why not fork?), `CONCERNS.md` (this file)
 - Impact: If code is copied from GPL'd Auxio, the project becomes GPL-3.0 licensed, which "limits commercial adoption" per build_plan.md. If code is copied from m-inan (no license), legal reuse is unclear; best to implement from RNTP/MMKV documentation instead.
@@ -77,11 +84,13 @@
 ## Dependencies at Risk
 
 **react-native-track-player v4.1.2 frozen upstream:**
+
 - Risk: No patches; v5 has commercial licensing; gaps (EQ, crossfade) need native bridge either way.
 - Impact: If a device/OS bug needs a fix, vendor the v4 source; keep native surface thin.
 - Migration path: v5 (`@rntp/player`) not viable until post-v1.0 and non-revenue, or if €999/yr license is accepted.
 
 **WatermelonDB SQLite native module:**
+
 - Risk: Platform-specific builds; iOS sandbox limits; Android API level compatibility.
 - Impact: Build failures on new OS versions; migration between WatermelonDB versions.
 - Mitigation: test on API 23–34; keep schema changes minimal; write migrations.
@@ -108,5 +117,5 @@
 
 ---
 
-*Concerns audit: 2026-12-15*
-*Update as issues are fixed or new ones discovered*
+_Concerns audit: 2026-12-15_
+_Update as issues are fixed or new ones discovered_

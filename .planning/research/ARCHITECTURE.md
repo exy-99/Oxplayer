@@ -53,23 +53,23 @@
 
 ### Component Responsibilities
 
-| Component | Responsibility | Typical Implementation |
-|-----------|----------------|------------------------|
-| **useArtists** | Fetch and state artists from WatermelonDB; typed data + loading/error | Custom hook returning `artist[]` + `isLoading` + `error`; useSelector-like pattern; memoized results |
-| **useAlbums** | Fetch and state albums from WatermelonDB; artist_id filtered | Custom hook; grouped by artist; includes artwork thumbnail |
-| **useSongs** | Fetch and state songs; Fuse.js search integration; genre/year/filter | Custom hook; `search_text` virtual column; debounced input; FlatList ready |
-| **usePlayer** | RNTP player control (play/pause/seek/rate), event handlers, queue management | Custom React hook exposing `play()`, `pause()`, `seek()`, `setRate()`; event handlers; queue state |
-| **useQueue** | Queue state (track list, position, shuffle/repeat), MMKV persistence | Zustand store wrapped as React hook; `position`, `shuffle`, `repeat`; MMKV save/load on app State |
-| **useEqualizer** | Android native Equalizer bridge (feasibility spike) | Android-only; `audiofx.Equalizer` session integration; detect supported band count at runtime; graceful disable if not available; presets + persistence in TS; *Phase 4 feasibility* |
-| **ErrorBoundary** | Catch React render errors; show minimal fallback UI | `componentDidCatch()` → show error boundary UI; log to console; not a crash; keep app alive |
-| **SongRow** | Individual track in list; display metadata; actions (favorite, queue) | `React.memo`; `getItemLayout` compatible; favority toggle; queue add press; 72px row height |
-| **AlbumGrid** | Visual album browsing; grid of album art | `FlatList` with `getItemLayout`; `resizeMode="cover"`; max 400px width; onPress → ArtistDetailScreen |
-| **NowPlayingScreen** | Full-screen now playing; art, scrubber, queue drawer, gestures | Reanimated 3 gestures; scrubber thumb; queue drawer slide-up; mini-player toggle; persist MMKV position |
-| **MiniPlayer** | Persistent bottom bar; swipe up to expand | sticky Position: absolute bottom; expanded/collapsed toggle;QueueDrawer content in miniature |
-| **QueueDrawer** | Expanded queue view; play-next, drag reorder, clear, save | Zustand-managed track list; drag reorder (press-hold + drag); play-next action; clear all; save as playlist |
-| **SearchScreen** | Debounced fuzzy search across library | Input field; Fuse.js results; highlights matches; FlatList with virtualization; `search_text` column |
-| **SettingsScreen** | Theme selection, app preferences | Theme picker (light/dark/AMOLED); MMKV persist choice; about section; export/import |
-| **CarModeScreen** | Large-target simplified UI for driving | Large touch targets; voice intent; auto-launch on BT connect; simplified chrome; Phase 3+ |
+| Component            | Responsibility                                                               | Typical Implementation                                                                                                                                                               |
+| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **useArtists**       | Fetch and state artists from WatermelonDB; typed data + loading/error        | Custom hook returning `artist[]` + `isLoading` + `error`; useSelector-like pattern; memoized results                                                                                 |
+| **useAlbums**        | Fetch and state albums from WatermelonDB; artist_id filtered                 | Custom hook; grouped by artist; includes artwork thumbnail                                                                                                                           |
+| **useSongs**         | Fetch and state songs; Fuse.js search integration; genre/year/filter         | Custom hook; `search_text` virtual column; debounced input; FlatList ready                                                                                                           |
+| **usePlayer**        | RNTP player control (play/pause/seek/rate), event handlers, queue management | Custom React hook exposing `play()`, `pause()`, `seek()`, `setRate()`; event handlers; queue state                                                                                   |
+| **useQueue**         | Queue state (track list, position, shuffle/repeat), MMKV persistence         | Zustand store wrapped as React hook; `position`, `shuffle`, `repeat`; MMKV save/load on app State                                                                                    |
+| **useEqualizer**     | Android native Equalizer bridge (feasibility spike)                          | Android-only; `audiofx.Equalizer` session integration; detect supported band count at runtime; graceful disable if not available; presets + persistence in TS; _Phase 4 feasibility_ |
+| **ErrorBoundary**    | Catch React render errors; show minimal fallback UI                          | `componentDidCatch()` → show error boundary UI; log to console; not a crash; keep app alive                                                                                          |
+| **SongRow**          | Individual track in list; display metadata; actions (favorite, queue)        | `React.memo`; `getItemLayout` compatible; favority toggle; queue add press; 72px row height                                                                                          |
+| **AlbumGrid**        | Visual album browsing; grid of album art                                     | `FlatList` with `getItemLayout`; `resizeMode="cover"`; max 400px width; onPress → ArtistDetailScreen                                                                                 |
+| **NowPlayingScreen** | Full-screen now playing; art, scrubber, queue drawer, gestures               | Reanimated 3 gestures; scrubber thumb; queue drawer slide-up; mini-player toggle; persist MMKV position                                                                              |
+| **MiniPlayer**       | Persistent bottom bar; swipe up to expand                                    | sticky Position: absolute bottom; expanded/collapsed toggle;QueueDrawer content in miniature                                                                                         |
+| **QueueDrawer**      | Expanded queue view; play-next, drag reorder, clear, save                    | Zustand-managed track list; drag reorder (press-hold + drag); play-next action; clear all; save as playlist                                                                          |
+| **SearchScreen**     | Debounced fuzzy search across library                                        | Input field; Fuse.js results; highlights matches; FlatList with virtualization; `search_text` column                                                                                 |
+| **SettingsScreen**   | Theme selection, app preferences                                             | Theme picker (light/dark/AMOLED); MMKV persist choice; about section; export/import                                                                                                  |
+| **CarModeScreen**    | Large-target simplified UI for driving                                       | Large touch targets; voice intent; auto-launch on BT connect; simplified chrome; Phase 3+                                                                                            |
 
 ### Recommended Project Structure
 
@@ -184,17 +184,19 @@ src/
 **When to use:** Projects where contributor onboarding, UI theming, and feature extensibility are priorities; zero-friction PR validation; clean architecture from day 1.
 
 **Trade-offs:**
+
 - ✅ Pros: Contributors can add new UI variants without touching feature logic; PRs merge without maintainer logic review; zero changes to `features/` when adding new UI; clear contribution boundaries
 - ❌ Cons: Initial setup cost ( ThemeContext, platform abstraction, MMKV wrapper); minor overhead shuttling data between layers; not necessary for tiny apps with no contributor goal
 
 **Example:**
+
 ```typescript
 // ✅ Correct: feature hook imports core only
-import { isAndroid, isIOS } from '@oxplayer/platform';
-import { useArtists } from '@oxplayer/library';
+import {isAndroid, isIOS} from '@oxplayer/platform';
+import {useArtists} from '@oxplayer/library';
 
 // ❌ Wrong: UI imports feature (causes coupling)
-import { useArtists } from '@oxplayer/features/library'; // anti-pattern
+import {useArtists} from '@oxplayer/features/library'; // anti-pattern
 ```
 
 #### Pattern 2: Redux-like Global Store (Not Selected)
@@ -204,6 +206,7 @@ import { useArtists } from '@oxplayer/features/library'; // anti-pattern
 **When to use:** Projects already married to Redux ecosystem; complex state relationships across many components.
 
 **Trade-offs:**
+
 - ✅ Pros: Mature ecosystem; devtools; predictable state transitions; time-travel debugging
 - ❌ Cons: 2000+ lines boilerplate vs. Zustand's 200; unnecessary indirection for this app; overkill for single-store app; `build_plan.md` §7 explicitly recommends against
 
@@ -216,6 +219,7 @@ import { useArtists } from '@oxplayer/features/library'; // anti-pattern
 **When to use:** Decoupled architectures; pub/sub systems; when avoiding deep import chains.
 
 **Trade-offs:**
+
 - ✅ Pros: Loose coupling; no central store; natural for some domains
 - ❌ Cons: Event sprawl; hard to track data flow; debugging "which event fired?"; not compatible with WatermelonDB observable queries; adds complexity for no gain
 
@@ -260,11 +264,13 @@ import { useArtists } from '@oxplayer/features/library'; // anti-pattern
 #### State Management
 
 - **Primary: Zustand** (lightweight, no boilerplate, synchronous reads)
+
   - Global store; `subscribe` for reactive re-renders; `persist` middleware for MMKV
   - Store shape: `{ tracks: Song[], queue: TrackPosition, theme: Theme, settings: Settings }`
   - Created at App startup; singleton across app lifecycle; survives app restarts via MMKV
 
 - **Secondary: MMKV** (synchronous key-value, persistence across app restarts)
+
   - Keys: `lastSongId`, `lastPosition`, `volume`, `shuffle`, `repeat`, `themeChoice`, `sleepTimerDuration`
   - Read on App startup; write on app state background + periodic flush (every 30s); sync with Zustand store
 
@@ -282,13 +288,14 @@ import { useArtists } from '@oxplayer/features/library'; // anti-pattern
 
 ### Scaling Considerations
 
-| Scale | Architecture Adjustments |
-|-------|--------------------------|
-| **0–1k users** | Monolith is fine; single-codebase; no sharding needed; all features in one app |
+| Scale             | Architecture Adjustments                                                                                                                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **0–1k users**    | Monolith is fine; single-codebase; no sharding needed; all features in one app                                                                                                                          |
 | **1k–100k users** | Optimize first bottleneck: artwork memory (LRU cache: max 200 images in memory); clear cache on AppState background > 5min; batch inserts; `removeClippedSubviews` on FlatList; 60fps at 10k items list |
-| **100k+ users** | Consider: separate scanner service; analytics pipeline; dunning for IAP; *not relevant for v1 — offline-only, solo dev* |
+| **100k+ users**   | Consider: separate scanner service; analytics pipeline; dunning for IAP; _not relevant for v1 — offline-only, solo dev_                                                                                 |
 
 **Scaling Priorities (in order of likelihood to break first):**
+
 1. **First bottleneck**: Artwork memory — 50k album arts at full resolution → OOM; resize to 400px on import; LRU cache max 200 images; clear cache on background > 5min
 2. **Second bottleneck**: List scrolling at 10k items — 60fps requires `getItemLayout`, `windowSize`, `initialNumToRender`, `maxToRenderPerBatch`, `removeClippedSubviews`, `React.memo` on row
 3. **Third bottleneck**: WatermelonDB migration discipline — missing migrations = data loss on upgrade; write migrations for every schema change; test upgrade path
@@ -306,21 +313,25 @@ import { useArtists } from '@oxplayer/features/library'; // anti-pattern
 ### Anti-Patterns
 
 **Anti-Pattern 1: UI imports feature logic**
+
 - **What people do:** `src/ui/screens/NowPlayingScreen.tsx` imports `usePlayer` from `src/features/playback/`
 - **Why it's wrong:** Creates tight coupling; UI variant changes require feature changes; breaks swappable architecture; `build_plan.md` §7: "Business logic never imports from UI. UI imports from business logic."
 - **Do this instead:** `src/ui/variants/default/screens/NowPlayingScreen.tsx` uses `usePlayer` from `@oxplayer/playback` (which re-exports the hook); feature hooks are framework-agnostic; UI consumes them without knowing feature internals
 
 **Anti-Pattern 2: Direct WatermelonDB queries in UI components**
+
 - **What people do:** `useEffect(() => { const q = song.album; }, [song])` in a screen component
 - **Why it's wrong:** WatermelonDB queries are reactive; components should receive pre-processed data from hooks; direct queries in UI break the layer boundary; harder to test; UI should only render props passed down
 - **Do this instead:** Use `useSongs` hook in `features/library/hooks/`; screen receives `{ songs, isLoading, error }`; UI only renders the passed data
 
 **Anti-Pattern 3: Hardcoded strings in user-facing text**
+
 - **What people do:** `<Text>Now Playing</Text>` with literal string in screen component
 - **Why it's wrong:** Definition of Done: "No hardcoded strings — all user-facing text in i18n-ready format (future)"; even though v1 is English-only, set up pattern early; i18n-ready = keys in code, strings in separate file; i18n.add later
 - **Do this instead:** Use `@format` header; keys lookup system (can add i18n later); all new strings use key pattern; even v1 strings use `t('screen.now_playing')` pattern
 
 **Anti-Pattern 4: Skipping MMKV persistence for playback state**
+
 - **What people do:** Zustand store only; app restart → lose position; start from track 1 always
 - **Why it's wrong:** Definition of Done: "Survives: home button, recent apps kill, phone call, bluetooth disconnect, Doze mode"; users expect "remember last song + position after app restart"; MMKV is free, synchronous, no native modules
 - **Do this instead:** `useQueue` hook writes to MMKV on app background + periodic flush; AppState listener; on app foreground, read MMKV → usePlayer.seek → RNTP resume; test on API 23–34
@@ -329,23 +340,23 @@ import { useArtists } from '@oxplayer/features/library'; // anti-pattern
 
 #### External Services
 
-| Service | Integration Pattern | Notes |
-|---------|---------------------|-------|
-| **MusicBrainz API** | Pluggable fetchers: HTTP GET Cover Art Archive + Metadata; cache aggressively; exponential backoff; local fallback | Phase 4 auto-tagging; `src/features/library/services/autoTagger.ts`; pluggable interface allows swapping Discogs/Genius later; never hardcode API keys (MIT open source) |
-| **Last.fm API** | Outgoing: offline queue + batch submit on WiFi; HTTP POST/GET via custom client; rate limits; batch submit when online | Phase 5 scrobbling; `src/features/stats/services/scrobbler.ts`; offline queue in MMKV; batch submit; no real-time requirement |
-| **Firebase Crashlytics** | Incoming: crash reports; DSN env var (not committed; read from CI secrets if enabled) | Free tier; `react-native-firebase/crashlytics`; deferred post-v1; not in v1 dependency list (keeps bundle minimal) |
-| **Google Play Console** | IAP receipt validation (optional, post-v1); `react-native-iap` + RevenueCat | Post-v1 freemium gate; not in v1 scope; if needed: RevenueCat SDK; receipt validation per Android Play Billing Library version |
+| Service                  | Integration Pattern                                                                                                    | Notes                                                                                                                                                                    |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **MusicBrainz API**      | Pluggable fetchers: HTTP GET Cover Art Archive + Metadata; cache aggressively; exponential backoff; local fallback     | Phase 4 auto-tagging; `src/features/library/services/autoTagger.ts`; pluggable interface allows swapping Discogs/Genius later; never hardcode API keys (MIT open source) |
+| **Last.fm API**          | Outgoing: offline queue + batch submit on WiFi; HTTP POST/GET via custom client; rate limits; batch submit when online | Phase 5 scrobbling; `src/features/stats/services/scrobbler.ts`; offline queue in MMKV; batch submit; no real-time requirement                                            |
+| **Firebase Crashlytics** | Incoming: crash reports; DSN env var (not committed; read from CI secrets if enabled)                                  | Free tier; `react-native-firebase/crashlytics`; deferred post-v1; not in v1 dependency list (keeps bundle minimal)                                                       |
+| **Google Play Console**  | IAP receipt validation (optional, post-v1); `react-native-iap` + RevenueCat                                            | Post-v1 freemium gate; not in v1 scope; if needed: RevenueCat SDK; receipt validation per Android Play Billing Library version                                           |
 
 #### Internal Boundaries
 
-| Boundary | Communication | Notes |
-|----------|---------------|-------|
-| `src/core/` ↔ `src/features/` | Import hooks/services from core only; core never imports features | Enforced by `/** @format */` + ESLint; core defines primitives; features use primitives; never reverse |
-| `src/features/` ↔ `src/ui/` | UI imports hooks/services from features; features never import from UI | Zero-import-across boundary; enforced by code review; `build_plan.md` §7; PRs that reverse this are rejected |
+| Boundary                                    | Communication                                                              | Notes                                                                                                                    |
+| ------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `src/core/` ↔ `src/features/`               | Import hooks/services from core only; core never imports features          | Enforced by `/** @format */` + ESLint; core defines primitives; features use primitives; never reverse                   |
+| `src/features/` ↔ `src/ui/`                 | UI imports hooks/services from features; features never import from UI     | Zero-import-across boundary; enforced by code review; `build_plan.md` §7; PRs that reverse this are rejected             |
 | `src/ui/variants/default/` ↔ other variants | No direct import; share via `ErrorBoundary.tsx` from `src/ui/shared/` only | Swappable architecture; new variants mirror `default/` structure; contributors add variants without touching `features/` |
-| WatermelonDB ↔ MMKV | MMKV: settings/queue position; WatermelonDB: library data | Separation of concerns; MMKV: small key-value, sync across restarts; WatermelonDB: 50k+ rows, lazy queries; no overlap |
+| WatermelonDB ↔ MMKV                         | MMKV: settings/queue position; WatermelonDB: library data                  | Separation of concerns; MMKV: small key-value, sync across restarts; WatermelonDB: 50k+ rows, lazy queries; no overlap   |
 
 ---
 
-*Architecture research for: Offline-first React Native music player*  
-*Researched: 2026-12-15*
+_Architecture research for: Offline-first React Native music player_  
+_Researched: 2026-12-15_

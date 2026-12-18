@@ -33,24 +33,26 @@
 **Pattern:** Barrel exports via `index.ts` in each directory.
 
 Example:
+
 ```typescript
 // src/features/library/index.ts
-export { useArtists } from './hooks/useArtists';
-export { useAlbums } from './hooks/useAlbums';
-export { useSongs } from './hooks/useSongs';
-export { useSearch } from './hooks/useSearch';
-export { scanner } from './services/scanner';
-export type { LibrarySong } from './types';
+export {useArtists} from './hooks/useArtists';
+export {useAlbums} from './hooks/useAlbums';
+export {useSongs} from './hooks/useSongs';
+export {useSearch} from './hooks/useSearch';
+export {scanner} from './services/scanner';
+export type {LibrarySong} from './types';
 
 // src/ui/variants/default/index.ts
-export { LibraryScreen } from '../screens/LibraryScreen';
-export { NowPlayingScreen } from '../screens/NowPlayingScreen';
-export { MiniPlayer } from '../components/MiniPlayer';
+export {LibraryScreen} from '../screens/LibraryScreen';
+export {NowPlayingScreen} from '../screens/NowPlayingScreen';
+export {MiniPlayer} from '../components/MiniPlayer';
 ```
 
 ## Formatting (Prettier)
 
 **Project-wide settings** (from `.prettierrc.js`):
+
 - `singleQuote: true` — double quotes only for JSON; single quotes everywhere else
 - `bracketSpacing: false` — `{ foo: bar }` not `{ foo: bar }`; keep same line
 - `arrowParens: 'avoid'` — `x => x` not `x => (x)`
@@ -58,12 +60,15 @@ export { MiniPlayer } from '../components/MiniPlayer';
 - `trailingComma: 'all'` — trailing commas in all positions where valid
 
 **Source files start with:**
+
 ```typescript
 /** @format */
 ```
+
 — enforced by lint config; every top-level `.tsx`/`.ts` file.
 
 **ESLint config** (`.eslintrc.js`):
+
 - `root: true`
 - `extends: ['@react-native']`
 - No additional rules beyond @react-native defaults (project overrides via `rules` if needed)
@@ -99,6 +104,16 @@ export { MiniPlayer } from '../components/MiniPlayer';
 - No direct `require()` for large assets (defer to `React.lazy` + `Suspense`)
 - Atomic writes: temp file + rename pattern for critical writes
 
+## FlatList Row Height
+
+- **72px row height** is the fixed height for all FlatList items.
+  Use `getItemLayout` with 72px for optimal performance.
+  Example: `getItemLayout={item => `${item.id} 0 72`}`
+
+- **Window configuration:** `windowSize={7}`, `initialNumToRender={12}`,
+  `maxToRenderPerBatch={8}`, `removeClippedSubviews={true}`
+  for optimal 10k-item performance at 60fps.
+
 ## Theme System
 
 - Tokens in `src/core/theme/tokens/` (types, dark.ts, light.ts, amoled.ts)
@@ -115,13 +130,14 @@ export { MiniPlayer } from '../components/MiniPlayer';
 - iOS contributions only touch `ios/`; Android-only code in `android/`
 - Never mix platform-specific imports in `src/core/` or `src/features/`
 - Example pattern:
-  ```typescript
+  ````typescript
   import { isAndroid, isIOS } from '@oxplayer/platform';
   if (isAndroid) { /* Android-specific */ }
   if (isIOS) { /* iOS-specific */ }
   /* cross-platform */ ```
+  ````
 
 ---
 
-*Convention analysis: 2026-12-15*
-*Update when patterns change*
+_Convention analysis: 2026-12-15_
+_Update when patterns change_

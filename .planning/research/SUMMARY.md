@@ -9,6 +9,7 @@
 ### Stack Summary
 
 **Core Runtime:**
+
 - React Native **0.74.5** (pinned, CLI/Bare workflow)
 - React **18.2.0**
 - Node.js **>=18** (>=20 recommended); Node 20 LTS for best compatibility with RN 0.74.5 tooling
@@ -17,6 +18,7 @@
 **Package Manager:** npm 10.x (via package-lock.json); lockfile present
 
 **Critical Dependencies (pinned versions):**
+
 - `react-native-track-player` **4.1.2 exact** (Apache-2.0 perpetual free for commercial use; v5 changed package to `@rntp/player` with €999/yr commercial licensing → rejected; v4 gaps (EQ, crossfade) need native bridge either way)
 - `zustand` (latest) — state management; lightweight; no boilerplate; synchronous reads; MMKV persistence built-in
 - `watermelondb` (latest) — library database; 50k+ rows with lazy loading, observable queries, batch inserts 100 songs/sec; migrations via `watermelondb-cli migrate`
@@ -32,6 +34,7 @@
 - `Last.fm API` (web service) — scrobbling played tracks when online; offline queue + batch submit on WiFi; Phase 5 feature
 
 **Supporting Libraries (development/tooling):**
+
 - `@react-native/community/cli` — RN CLI commands, bare workflow tooling
 - `@react-native/babel-preset` 0.74.87 — Metro babel transpilation for RN 0.74.5
 - `@react-native/typescript-config` 0.74.87 — TypeScript strict config
@@ -44,12 +47,14 @@
 - `fastlane` — future: auto-release on tag; not in v1 (AGENTS.md: "No CI, no pre-commit hooks")
 
 **Development Tools:**
+
 - Hermes JS engine (enabled); default in RN 0.73+; `hermesEnabled=true`; evaluate JSC swap post-v1
 - Flipper + React DevTools — profile memory, CPU, network before shipping
 - Android Studio AVD / emulator — test on API 29, 30, 33, 34; minSdk is 23 but READ_MEDIA_AUDIO differs across API levels
 - Fastlane — future; not in v1
 
 **What NOT to Use:**
+
 - `react-native-track-player` v5 (`@rntp/player`) — commercial licensing: free only for personal/academic use; €999/yr for revenue-generating apps; this project may ship commercially (one-time unlock); API-incompatible with v4
 - **Expo Go** — blocks RNTP v4 native require; Expo managed workflow cannot support bare workflow native modules (foreground service, headset, MediaSession); must use React Native CLI bare
 - **Auxio source code (GPL-3.0)** — copyleft: forces project GPL-3.0, limits commercial adoption; never copy, translate, port, or derive from source code, layouts, tests, strings, assets, or constants; concepts only
@@ -62,6 +67,7 @@
 ### Feature Summary
 
 **Table Stakes (v1 — Must Have):**
+
 - Manual file/folder import via document picker
 - MP3/AAC playback via RNTP v4
 - Basic metadata display via jsmediatags
@@ -75,6 +81,7 @@
 - Headset/Bluetooth custom actions (double/triple-tap mapping)
 
 **Differentiators (v1 — Competitive Advantage, aligned with Core Value):**
+
 - Theme engine: tokens + Context + primitives + 3 built-in themes (light/dark/AMOLED); dynamic accent from album art via `react-native-image-colors`; AMOLED pure black `#000000` token variant
 - Smart playlists DSL (rule DSL + WatermelonDB SQL queries); extensible; Phase 3+
 - ReplayGain / Loudness Normalization (tag parsing + RNTP volume; Auxio concepts); Phase 3+
@@ -89,6 +96,7 @@
 - OAuth social login (email/password only for v1; post-v1 community features); post-v1
 
 **Anti-Features (v1 — explicitly not included):**
+
 - Banner ads (conflicts with MIT open-source mission; AGENTS.md invariants: "no telemetry by default", "privacy-first")
 - Real-time music streaming (contradicts "offline-first" core value; fundamentally incompatible)
 - OAuth social login in v1 (email/password only; post-v1 community features)
@@ -103,6 +111,7 @@
 **Core Principle:** Business logic (`src/features/`) MUST NEVER import from UI (`src/ui/`). UI variants (`ui/variants/`) are swappable and must not require changes to `features/`.
 
 **Layers (from core outward):**
+
 1. `src/core/` — Platform-agnostic foundation (theme, platform abstraction, WatermelonDB schema, MMKV storage, shared hooks); zero UI imports
 2. `src/features/` — Business logic (hooks, services, types); import only from `src/core/`; strict no-import-across boundary; each module independently testable and swappable
 3. `src/ui/variants/default/` — Presentation layer (components, screens, navigation); imports features and core; optionally other UI variants; MVP default variant only; future: minimal, classical, dj
@@ -110,6 +119,7 @@
 **Data Flow:** Import → Scan → Play → Background → Resume (detailed in ARCHITECTURE.md research)
 
 **Key Abstractions:**
+
 - `usePlayer` hook — RNTP player control + event handlers
 - `useQueue` hook — Queue state + MMKV persistence
 - `ThemeContext` — Tokens + MMKV-persisted preference + 3 built-in themes + AMOLED variant
@@ -117,6 +127,7 @@
 - `ErrorBoundary` — React render error catch + minimal fallback
 
 **Integration Points:**
+
 - External: MusicBrainz API (pluggable fetchers), Last.fm API (offline queue + batch submit), Firebase Crashlytics (post-v1), Play Console IAP (post-v1)
 - Internal: WatermelonDB ↔ MMKV separation of concerns; core ↔ features boundary; features ↔ UI boundary
 
@@ -135,6 +146,7 @@
 ### Research → Requirements Pipeline
 
 **How research feeds requirements:**
+
 - **Stack research** → determines available APIs, dependency versions, platform constraints → v1 requirements scoped to what's available (RNTP v4, WatermelonDB, MMKV, jsmediatags, Fuse.js)
 - **Features research** → categorizes into table stakes vs. differentiators vs. anti-features → v1 requirements are a subset of table stakes + core differentiators (theme engine); differentiators deferred to post-v1; anti-features documented to prevent scope creep
 - **Architecture research** → defines layer boundaries, data flow, key abstractions → v1 requirements mapped to phases (Phase 1: foundation + audio core; Phase 2: library pipeline; Phase 3: now playing UX); success criteria per phase derived from architecture abstractions
@@ -146,6 +158,7 @@ All v1 requirements are hypotheses until shipped and validated; move to Validate
 ## Research Complete ✓
 
 **Files:** `.planning/research/`
+
 - `STACK.md` — Technologies and dependencies
 - `FEATURES.md` — Table stakes, differentiators, anti-features
 - `ARCHITECTURE.md` — System design and patterns
@@ -153,6 +166,7 @@ All v1 requirements are hypotheses until shipped and validated; move to Validate
 - `SUMMARY.md` — This file
 
 **Key Takeaways:**
+
 - Stack is pinned and stable; RNTP v4.1.2 exact is the single most important dependency decision; v5 commercial licensing makes it unsuitable for a potentially revenue-generating MIT project
 - v1 = foundation + MVP: theme engine, structure, audio core, library pipeline, now-playing UX; ~features.md #1–11 plus foundation; no monetization in v1 (matches AGENTS.md invariants)
 - Architecture has strict feature/UI separation; business logic never imports UI; UI variants swappable without feature changes; ~build_plan.md §7
