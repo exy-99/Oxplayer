@@ -4,14 +4,14 @@ milestone: v4.1.2
 milestone_name: milestone
 current_phase: 01-foundation
 status: executing
-stopped_at: Completed 01-03-PLAN.md
-last_updated: "2026-12-18T16:43:41.269Z"
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-12-18T17:04:43.931Z"
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 10
-  completed_plans: 5
-  percent: 50
+  completed_plans: 6
+  percent: 60
 ---
 
 ## Project Reference
@@ -24,13 +24,13 @@ See: .planning/PROJECT.md (updated 2026-12-15 after initialization)
 
 **Phase context:** Currently in Phase 1 (Foundation). Next milestone: M2: Runnable Player (complete Phase 1 success criteria), then M3: Usable Library (complete Phase 2 success criteria).
 
-**Last updated:** 2026-12-18 after plan 01-03 execution
+**Last updated:** 2026-12-18 after plan 01-04 execution
 
 ## Current Position
 
 **Current phase:** 01-foundation
 **Status:** In Progress
-**Completed in this phase:** 01-01 (Repo scaffold governance), 01-02 (Project directory structure), 01-03 (Theme engine)
+**Completed in this phase:** 01-01 (Repo scaffold governance), 01-02 (Project directory structure), 01-03 (Theme engine), 01-04 (WatermelonDB schema + MMKV persistence)
 
 ## Decisions Made
 
@@ -40,6 +40,9 @@ See: .planning/PROJECT.md (updated 2026-12-15 after initialization)
 - [Phase 01]: Extended ThemeToken with typography/spacing/radii/component tokens so primitives consume all style values — Satisfies threat T-03-02 no-hardcoded-styles requirement
 - [Phase 01]: Persisted themeChoice through existing typed preference helpers instead of untyped mmkv package — Avoids unrelated package import and keeps tsc clean
 - [Phase 01]: ThemedIcon renders glyphs via React Native Text to stay dependency-free — react-native-vector-icons is not installed and dependencies are out of scope
+- [Phase 01]: WatermelonDB schema uses canonical appSchema/tableSchema with 92 columns (Song 52) and required indexes — Satisfies FOUND-04 50+ column schema and 50k+ row query performance; supports lazy song.album relations and search_text
+- [Phase 01]: MMKV and typed prefs share one primitive-only singleton in src/core/storage/mmkv.ts — Ensures playback and theme persistence observe the same values; keeps threat T-04-01 primitive-only storage
+- [Phase 01]: Kept legacy string accessors in mmkv.ts and added ambient @nozbe/watermelondb declarations until Phase 2 installs native packages — Preserves existing audio/background callers and avoids package changes outside plan scope
 
 ## Blockers
 
@@ -47,8 +50,8 @@ None
 
 ## Session
 
-**Last Date:** 2026-12-18T16:43:41.265Z
-**Stopped At:** Completed 01-03-PLAN.md
+**Last Date:** 2026-12-18T17:04:43.926Z
+**Stopped At:** Completed 01-04-PLAN.md
 **Resume File:** None
 
 ## Performance Metrics
@@ -58,3 +61,4 @@ None
 | Phase 01 P01 | 13min | 3 tasks | 4 files |
 | Phase 01 P02 | 10min | 3 tasks | 4 files |
 | Phase 01 P03 | 10min | 3 tasks | 11 files |
+| Phase 01 P04 | 12min | 3 tasks | 4 files |
