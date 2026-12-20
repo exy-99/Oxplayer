@@ -10,8 +10,12 @@
     "test": "jest"
   },
   "dependencies": {
+    "fuse.js": "^7.5.0",
+    "jsmediatags": "^3.9.7",
+    "mmkv": "^1.0.4",
     "react": "18.2.0",
-    "react-native": "0.74.5"
+    "react-native": "0.74.5",
+    "react-native-track-player": "^4.1.2"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
