@@ -4,14 +4,14 @@ milestone: v4.1.2
 milestone_name: milestone
 current_phase: 02
 status: executing
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-12-22T18:06:00.000Z"
+stopped_at: Completed 02-03-PLAN.md
+last_updated: "2026-12-22T18:31:00.000Z"
 progress:
   total_phases: 12
   completed_phases: 1
   total_plans: 11
-  completed_plans: 6
-  percent: 55
+  completed_plans: 7
+  percent: 64
 ---
 
 ## Project Reference
@@ -22,17 +22,17 @@ See: .planning/PROJECT.md (updated 2026-12-15 after initialization)
 
 **Current focus:** Phase 02 — audio-playback-core
 
-**Last updated:** 2026-12-22 after 02-02 playback store/service/hook completed
+**Last updated:** 2026-12-22 after 02-03 debug player screen and app root completed
 
 ## Current Position
 
 Phase: 02 (audio-playback-core) — EXECUTING
-Plan: 3 of 4
+Plan: 4 of 4
 **Current phase:** 02
 **Status:** Executing Phase 02
-**Completed in this phase:** 02-01 (Audio contract layer: RNTP 4.1.2 pin, zustand, MP3/AAC samples, types/messages/mocks), 02-02 (Zustand playback store, idempotent RNTP service, usePlayer hook, barrels + doc alignment)
+**Completed in this phase:** 02-01 (Audio contract layer: RNTP 4.1.2 pin, zustand, MP3/AAC samples, types/messages/mocks), 02-02 (Zustand playback store, idempotent RNTP service, usePlayer hook, barrels + doc alignment), 02-03 (Themed DebugPlayerScreen, app root/startup wiring, renderer tests)
 
-**Next:** Execute 02-03 — Themed DebugPlayerScreen, app root/startup wiring, renderer tests
+**Next:** Execute 02-04 — Audio unit tests (store, helpers, service, hook)
 
 ## Decisions Made
 
@@ -49,12 +49,14 @@ Plan: 3 of 4
 - [Phase 02]: Pinned RNTP exact 4.1.2 and added zustand 5.1.1; Wave 1 audio contract layer provides typed errors/messages, self-generated MP3/AAC samples, formatTime, RNTP Jest mock, and Jest asset mapping — Foundation for FOUND-05/PLAY-01
 - [Phase 02]: Single Zustand playback store with clamped progress, non-blocking seek errors, and typed setup/load/playback/seek error codes; idempotent setupPlayback never throws and has no automatic retry — Source of truth for Phase 2–5 playback UI
 - [Phase 02]: usePlayer wraps store selectors and player actions; audio/features barrels export runtime playback API and type-only database re-exports — Keeps UI decoupled from WatermelonDB at runtime and features/ free of ui/ imports
+- [Phase 02]: DebugPlayerScreen auto-loads the default sample once per ready transition and never auto-plays; format switching reuses selectFormat/loadSample — Implements D-03/D-04 with token-only UI and recoverable inline errors
+- [Phase 02]: App root imports DebugPlayerScreen directly and index.js calls setupPlayback() without awaiting — Avoids eager variant/features barrel evaluation and blocks neither first render nor WatermelonDB resolution
 
 ## Blockers / Concerns
 
-- [Phase 01] Themed screen not wired: `App.tsx` is still the stock RN template; no `RootNavigator`
 - [Phase 01] MMKV is an in-memory Map stub (`react-native-mmkv` not installed); WatermelonDB not installed and no migrations exist
 - [Phase 01] Missing `.github` issue/PR templates, `docs/ATTRIBUTION.md`, `THIRD_PARTY_NOTICES.md`
+- [Phase 02] Manual Android device/emulator smoke of DebugPlayerScreen not run; Jest/lint/tsc verification passed
 
 ## Roadmap Evolution
 
@@ -62,8 +64,8 @@ Plan: 3 of 4
 
 ## Session
 
-**Last Date:** 2026-12-22T18:06:00.000Z
-**Stopped At:** Completed 02-02-PLAN.md
+**Last Date:** 2026-12-22T18:31:00.000Z
+**Stopped At:** Completed 02-03-PLAN.md
 **Resume File:** .planning/phases/02-audio-playback-core/
 
 ## Performance Metrics
@@ -76,3 +78,4 @@ Plan: 3 of 4
 | Phase 01 P04 | 12min | 3 tasks | 4 files |
 | Phase 02 P01 | 9min | 4 tasks | 14 files |
 | Phase 02 P02 | 12min | 3 tasks | 8 files |
+| Phase 02 P03 | 20min | 3 tasks | 5 files |

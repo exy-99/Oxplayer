@@ -92,7 +92,7 @@ Plans:
 **Wave 2** *(blocked on Wave 1 completion)*
 - [x] 02-02-PLAN.md — Zustand playback store, idempotent RNTP service, usePlayer hook, barrels + doc alignment
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 02-03-PLAN.md — Themed DebugPlayerScreen, app root/startup wiring, renderer tests
+- [x] 02-03-PLAN.md — Themed DebugPlayerScreen, app root/startup wiring, renderer tests
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 02-04-PLAN.md — Audio unit tests (store, helpers, service, hook)
 
@@ -318,7 +318,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 | ----- | -------------- | ------ | --------- |
 | 1. Foundation | 4/4 | Executed — verification gaps | - |
-| 2. Audio Playback Core | 1/4 | In progress | - |
+| 2. Audio Playback Core | 3/4 | In progress | - |
 | 3. Background Audio & Lock Screen Controls | 0/TBD | Not started | - |
 | 4. Audio Focus & Headset Gestures | 0/TBD | Not started | - |
 | 5. Queue Persistence, Playback State & Speed | 0/TBD | Not started | - |
