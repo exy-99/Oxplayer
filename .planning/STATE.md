@@ -4,14 +4,14 @@ milestone: v4.1.2
 milestone_name: milestone
 current_phase: 02
 status: executing
-stopped_at: Completed 02-03-PLAN.md
-last_updated: "2026-12-22T18:31:00.000Z"
+stopped_at: Completed 02-04-PLAN.md
+last_updated: "2026-12-22T18:39:59.000Z"
 progress:
   total_phases: 12
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 11
-  completed_plans: 7
-  percent: 64
+  completed_plans: 8
+  percent: 73
 ---
 
 ## Project Reference
@@ -22,17 +22,17 @@ See: .planning/PROJECT.md (updated 2026-12-15 after initialization)
 
 **Current focus:** Phase 02 — audio-playback-core
 
-**Last updated:** 2026-12-22 after 02-03 debug player screen and app root completed
+**Last updated:** 2026-12-22 after 02-04 audio unit tests completed
 
 ## Current Position
 
-Phase: 02 (audio-playback-core) — EXECUTING
+Phase: 02 (audio-playback-core) — EXECUTED
 Plan: 4 of 4
 **Current phase:** 02
-**Status:** Executing Phase 02
-**Completed in this phase:** 02-01 (Audio contract layer: RNTP 4.1.2 pin, zustand, MP3/AAC samples, types/messages/mocks), 02-02 (Zustand playback store, idempotent RNTP service, usePlayer hook, barrels + doc alignment), 02-03 (Themed DebugPlayerScreen, app root/startup wiring, renderer tests)
+**Status:** Executed — ready for verification
+**Completed in this phase:** 02-01 (Audio contract layer: RNTP 4.1.2 pin, zustand, MP3/AAC samples, types/messages/mocks), 02-02 (Zustand playback store, idempotent RNTP service, usePlayer hook, barrels + doc alignment), 02-03 (Themed DebugPlayerScreen, app root/startup wiring, renderer tests), 02-04 (Audio unit tests: store, formatTime, messages, RNTP service, usePlayer hook)
 
-**Next:** Execute 02-04 — Audio unit tests (store, helpers, service, hook)
+**Next:** Verify Phase 02; then plan/execute Phase 03 — Background Audio & Lock Screen Controls
 
 ## Decisions Made
 
@@ -51,6 +51,7 @@ Plan: 4 of 4
 - [Phase 02]: usePlayer wraps store selectors and player actions; audio/features barrels export runtime playback API and type-only database re-exports — Keeps UI decoupled from WatermelonDB at runtime and features/ free of ui/ imports
 - [Phase 02]: DebugPlayerScreen auto-loads the default sample once per ready transition and never auto-plays; format switching reuses selectFormat/loadSample — Implements D-03/D-04 with token-only UI and recoverable inline errors
 - [Phase 02]: App root imports DebugPlayerScreen directly and index.js calls setupPlayback() without awaiting — Avoids eager variant/features barrel evaluation and blocks neither first render nor WatermelonDB resolution
+- [Phase 02]: Audio unit tests use the RNTP manual mock and asset module mapper with beforeEach isolation and explicit no-auto-retry assertions — Locks D-08/D-13 contracts without a native device; 53 Jest tests pass
 
 ## Blockers / Concerns
 
@@ -64,8 +65,8 @@ Plan: 4 of 4
 
 ## Session
 
-**Last Date:** 2026-12-22T18:31:00.000Z
-**Stopped At:** Completed 02-03-PLAN.md
+**Last Date:** 2026-12-22T18:39:59.000Z
+**Stopped At:** Completed 02-04-PLAN.md
 **Resume File:** .planning/phases/02-audio-playback-core/
 
 ## Performance Metrics
@@ -79,3 +80,4 @@ Plan: 4 of 4
 | Phase 02 P01 | 9min | 4 tasks | 14 files |
 | Phase 02 P02 | 12min | 3 tasks | 8 files |
 | Phase 02 P03 | 20min | 3 tasks | 5 files |
+| Phase 02 P04 | 5min | 3 tasks | 5 files |

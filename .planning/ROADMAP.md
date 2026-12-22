@@ -28,7 +28,7 @@
 ## Phases
 
 - [x] **Phase 1: Foundation** - Repo scaffold + Theme Engine + DB Setup (executed; verification gaps open)
-- [ ] **Phase 2: Audio Playback Core** - RNTP v4.1.2 setup and single-track playback
+- [x] **Phase 2: Audio Playback Core** - RNTP v4.1.2 setup and single-track playback (completed 2026-12-22)
 - [ ] **Phase 3: Background Audio & Lock Screen Controls** - Background playback and system media controls
 - [ ] **Phase 4: Audio Focus & Headset Gestures** - Interruption handling and custom headset actions
 - [ ] **Phase 5: Queue Persistence, Playback State & Speed** - Survive app kill and control playback rate
@@ -77,6 +77,8 @@
 
 **Requirements**: FOUND-05, PLAY-01
 
+**Status**: Executed (4/4 plans, 4/4 summaries) — awaiting verification
+
 **Success Criteria** (what must be TRUE):
 
 1. `react-native-track-player` is installed at exact version 4.1.2 and initialized at app startup
@@ -84,7 +86,7 @@
 3. Playback errors are surfaced descriptively and state transitions are unit tested
 4. `npm run lint`, `npx tsc --noEmit`, and audio unit tests pass
 
-**Plans**: 4 plans
+**Plans**: 4/4 plans complete
 
 Plans:
 **Wave 1**
@@ -94,7 +96,7 @@ Plans:
 **Wave 3** *(blocked on Wave 2 completion)*
 - [x] 02-03-PLAN.md — Themed DebugPlayerScreen, app root/startup wiring, renderer tests
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 02-04-PLAN.md — Audio unit tests (store, helpers, service, hook)
+- [x] 02-04-PLAN.md — Audio unit tests (store, helpers, service, hook)
 
 ### Phase 3: Background Audio & Lock Screen Controls
 
@@ -318,7 +320,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 | ----- | -------------- | ------ | --------- |
 | 1. Foundation | 4/4 | Executed — verification gaps | - |
-| 2. Audio Playback Core | 3/4 | In progress | - |
+| 2. Audio Playback Core | 4/4 | Complete | 2026-12-22 |
 | 3. Background Audio & Lock Screen Controls | 0/TBD | Not started | - |
 | 4. Audio Focus & Headset Gestures | 0/TBD | Not started | - |
 | 5. Queue Persistence, Playback State & Speed | 0/TBD | Not started | - |
