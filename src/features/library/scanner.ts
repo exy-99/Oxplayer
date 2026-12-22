@@ -6,20 +6,7 @@
  * Includes progress UI for batch WatermelonDB inserts.
  */
 
-import jsmediatags from 'jsmediatags';
-import { Song } from '../../core/database/schema';
-import {
-  getLastSongId,
-  setLastSongId,
-  getLastPosition,
-  setLastPosition,
-  getVolume,
-  setVolume,
-  getShuffle,
-  setShuffle,
-  getRepeat,
-  setRepeat,
-} from '../../core/storage/mmkv';
+import {getLastSongId} from '../../core/storage/mmkv';
 
 /**
  * Song metadata extracted from audio file tags.
@@ -59,9 +46,7 @@ export const scanMusicFolder = async (
  * @param _file - File object or file path
  * @returns Extracted metadata or null if extraction fails
  */
-export const extractMetadata = (
-  _file: File | string,
-): SongMetadata | null => {
+export const extractMetadata = (_file: File | string): SongMetadata | null => {
   // jsmediatags.read is async and uses File object
   // This is a synchronous wrapper for type safety
 
@@ -77,7 +62,9 @@ export const extractMetadata = (
  * @param _songs - Array of song metadata to insert
  * @returns Number of songs inserted
  */
-export const batchInsertSongs = async (_songs: SongMetadata[]): Promise<number> => {
+export const batchInsertSongs = async (
+  _songs: SongMetadata[],
+): Promise<number> => {
   // WatermelonDB batch insert pattern:
   // database.action(() => { songs.forEach(s => Song.create(s)) })
 
@@ -93,7 +80,6 @@ export const batchInsertSongs = async (_songs: SongMetadata[]): Promise<number> 
  */
 export const restoreQueueState = async () => {
   const lastSongId = getLastSongId();
-  const lastPosition = getLastPosition();
 
   if (lastSongId !== '0') {
     // Queue should already be loaded from previous session
