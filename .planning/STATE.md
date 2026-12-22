@@ -4,14 +4,14 @@ milestone: v4.1.2
 milestone_name: milestone
 current_phase: 02
 status: executing
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-12-22T17:45:00.000Z"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-12-22T18:06:00.000Z"
 progress:
   total_phases: 12
   completed_phases: 1
   total_plans: 11
-  completed_plans: 5
-  percent: 45
+  completed_plans: 6
+  percent: 55
 ---
 
 ## Project Reference
@@ -22,17 +22,17 @@ See: .planning/PROJECT.md (updated 2026-12-15 after initialization)
 
 **Current focus:** Phase 02 — audio-playback-core
 
-**Last updated:** 2026-12-22 after 02-01 audio contract layer completed
+**Last updated:** 2026-12-22 after 02-02 playback store/service/hook completed
 
 ## Current Position
 
 Phase: 02 (audio-playback-core) — EXECUTING
-Plan: 2 of 4
+Plan: 3 of 4
 **Current phase:** 02
 **Status:** Executing Phase 02
-**Completed in this phase:** 02-01 (Audio contract layer: RNTP 4.1.2 pin, zustand, MP3/AAC samples, types/messages/mocks)
+**Completed in this phase:** 02-01 (Audio contract layer: RNTP 4.1.2 pin, zustand, MP3/AAC samples, types/messages/mocks), 02-02 (Zustand playback store, idempotent RNTP service, usePlayer hook, barrels + doc alignment)
 
-**Next:** Execute 02-02 — Zustand playback store, idempotent RNTP service, usePlayer hook, barrels + doc alignment
+**Next:** Execute 02-03 — Themed DebugPlayerScreen, app root/startup wiring, renderer tests
 
 ## Decisions Made
 
@@ -47,6 +47,8 @@ Plan: 2 of 4
 - [Phase 01]: Kept legacy string accessors in mmkv.ts and added ambient @nozbe/watermelondb declarations until Phase 2 installs native packages
 - [Roadmap]: Restructured from 4 coarse phases to 12 fine phases; old Phase 2/3 artifacts archived under `.planning/archive/`; all 22 v1 REQ-IDs mapped exactly once
 - [Phase 02]: Pinned RNTP exact 4.1.2 and added zustand 5.1.1; Wave 1 audio contract layer provides typed errors/messages, self-generated MP3/AAC samples, formatTime, RNTP Jest mock, and Jest asset mapping — Foundation for FOUND-05/PLAY-01
+- [Phase 02]: Single Zustand playback store with clamped progress, non-blocking seek errors, and typed setup/load/playback/seek error codes; idempotent setupPlayback never throws and has no automatic retry — Source of truth for Phase 2–5 playback UI
+- [Phase 02]: usePlayer wraps store selectors and player actions; audio/features barrels export runtime playback API and type-only database re-exports — Keeps UI decoupled from WatermelonDB at runtime and features/ free of ui/ imports
 
 ## Blockers / Concerns
 
@@ -60,8 +62,8 @@ Plan: 2 of 4
 
 ## Session
 
-**Last Date:** 2026-12-22T17:45:00.000Z
-**Stopped At:** Completed 02-01-PLAN.md
+**Last Date:** 2026-12-22T18:06:00.000Z
+**Stopped At:** Completed 02-02-PLAN.md
 **Resume File:** .planning/phases/02-audio-playback-core/
 
 ## Performance Metrics
@@ -73,3 +75,4 @@ Plan: 2 of 4
 | Phase 01 P03 | 10min | 3 tasks | 11 files |
 | Phase 01 P04 | 12min | 3 tasks | 4 files |
 | Phase 02 P01 | 9min | 4 tasks | 14 files |
+| Phase 02 P02 | 12min | 3 tasks | 8 files |

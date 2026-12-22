@@ -90,7 +90,7 @@ Plans:
 **Wave 1**
 - [x] 02-01-PLAN.md — Repo hygiene + RNTP 4.1.2 pin/zustand + MP3/AAC samples + audio contracts/mocks
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 02-02-PLAN.md — Zustand playback store, idempotent RNTP service, usePlayer hook, barrels + doc alignment
+- [x] 02-02-PLAN.md — Zustand playback store, idempotent RNTP service, usePlayer hook, barrels + doc alignment
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 02-03-PLAN.md — Themed DebugPlayerScreen, app root/startup wiring, renderer tests
 **Wave 4** *(blocked on Wave 3 completion)*
