@@ -88,7 +88,7 @@
 
 Plans:
 **Wave 1**
-- [ ] 02-01-PLAN.md — Repo hygiene + RNTP 4.1.2 pin/zustand + MP3/AAC samples + audio contracts/mocks
+- [x] 02-01-PLAN.md — Repo hygiene + RNTP 4.1.2 pin/zustand + MP3/AAC samples + audio contracts/mocks
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 02-02-PLAN.md — Zustand playback store, idempotent RNTP service, usePlayer hook, barrels + doc alignment
 **Wave 3** *(blocked on Wave 2 completion)*
@@ -111,7 +111,17 @@ Plans:
 3. Headset play/pause/next/previous buttons work while app is foreground, background, or killed
 4. Playback service is registered at startup and remote events are handled in `background.ts`
 
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+**Wave 1**
+- [ ] 03-01-PLAN.md — Native Android/iOS background config + sample metadata/artwork + notification permission + RNTP options
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 03-02-PLAN.md — Playback service remote handlers + startup registration + mock/tests
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 03-03-PLAN.md — Audio engine docs + manual API 29/30/33/34 checklist + static config tests
 
 ### Phase 4: Audio Focus & Headset Gestures
 
@@ -308,7 +318,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 | ----- | -------------- | ------ | --------- |
 | 1. Foundation | 4/4 | Executed — verification gaps | - |
-| 2. Audio Playback Core | 0/TBD | Not started | - |
+| 2. Audio Playback Core | 1/4 | In progress | - |
 | 3. Background Audio & Lock Screen Controls | 0/TBD | Not started | - |
 | 4. Audio Focus & Headset Gestures | 0/TBD | Not started | - |
 | 5. Queue Persistence, Playback State & Speed | 0/TBD | Not started | - |

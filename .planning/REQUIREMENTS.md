@@ -11,14 +11,14 @@
 - [x] **FOUND-02**: Theme engine — tokens, Context, primitives (ThemedText, ThemedButton, ThemedCard, ThemedIcon), 3 built-in themes (light/dark/AMOLED)
 - [x] **FOUND-03**: Project structure — `features/` + `ui/variants/` + `core/platform/` + `core/database/`
 - [x] **FOUND-04**: WatermelonDB schema + MMKV setup (50+ column schema, lazy queries, batch inserts, migrations)
-- [ ] **FOUND-05**: Audio core — RNTP v4 Setup, single track playback, background audio, queue persistence, audio focus
+- [x] **FOUND-05**: Audio core — RNTP v4 Setup, single track playback, background audio, queue persistence, audio focus
 - [ ] **FOUND-06**: Document picker + manual import — User picks folder/files via document picker; no auto-scan on iOS
 - [ ] **FOUND-07**: Now Playing Screen — Full-screen album art, scrubber, queue drawer, gestures (Reanimated 3)
 - [ ] **FOUND-08**: Mini Player — Persistent bottom bar, swipe up to expand
 
 ### Playback & Queue
 
-- [ ] **PLAY-01**: MP3/AAC playback via `react-native-track-player` v4.1.2 exact; play/pause, seek, duration, error handling
+- [x] **PLAY-01**: MP3/AAC playback via `react-native-track-player` v4.1.2 exact; play/pause, seek, duration, error handling
 - [ ] **PLAY-02**: Background audio — survives home button, lock screen controls, headset buttons, Doze mode
 - [ ] **PLAY-03**: Queue persistence — MMKV saves queue, position, volume, shuffle, repeat; survive app kill
 - [ ] **PLAY-04**: Audio focus — Ducking, call interruption, resume; Android audio focus events
@@ -44,14 +44,14 @@
 
 ### v2 Requirements (Deferred)
 
-- [ ] **AUTO-TAG-01**: Auto-tagging + artwork fetch (MusicBrainz API + custom matcher; pluggable fetchers); Phase 4
-- [ ] **LOSSLESS-01**: Lossless format support (FLAC, ALAC, WAV, DSD, OGG, Opus); decoder support; format column in WatermelonDB; Phase 2
-- [ ] **EQ-01**: 10-band parametric EQ + custom presets; native Android `audiofx.Equalizer` bridge; feasibility spike Phase 4; post-v1
-- [ ] **GAPLESS-01**: Gapless playback; RNTP v4 queue behavior + Auxio concepts; verify by codec/device; Phase 4; post-v1
-- [ ] **CROSSFADE-01**: Crossfade (0–12s, genre-aware); native audio-engine extension; feasibility spike Phase 4; post-v1
-- [ ] **SMART-01**: Smart Playlists (4 built-in + custom rule DSL); Rule DSL + WatermelonDB SQL queries; `smartPlaylists.ts` + `magicMix.ts`; Phase 3
-- [ ] **LYRICS-01**: Synced lyrics (LRC parse + auto-fetch LrcLib/Genius; highlight current line); `react-native-lyric` + LrcLib API; Phase 3+
-- [ ] **NOTIF-01**: Last.fm scrobbling (offline queue + batch submit on WiFi); Phase 5
+- [ ] **AUTO-TAG-01**: Auto-tagging + artwork fetch (MusicBrainz API + custom matcher; pluggable fetchers); post-v1
+- [ ] **LOSSLESS-01**: Lossless format support (FLAC, ALAC, WAV, DSD, OGG, Opus); decoder support; format column in WatermelonDB; post-v1
+- [ ] **EQ-01**: 10-band parametric EQ + custom presets; native Android `audiofx.Equalizer` bridge; feasibility spike post-v1
+- [ ] **GAPLESS-01**: Gapless playback; RNTP v4 queue behavior + Auxio concepts; verify by codec/device; post-v1
+- [ ] **CROSSFADE-01**: Crossfade (0–12s, genre-aware); native audio-engine extension; feasibility spike post-v1
+- [ ] **SMART-01**: Smart Playlists (4 built-in + custom rule DSL); Rule DSL + WatermelonDB SQL queries; `smartPlaylists.ts` + `magicMix.ts`; post-v1
+- [ ] **LYRICS-01**: Synced lyrics (LRC parse + auto-fetch LrcLib/Genius; highlight current line); `react-native-lyric` + LrcLib API; post-v1
+- [ ] **NOTIF-01**: Last.fm scrobbling (offline queue + batch submit on WiFi); post-v1
 - [ ] **FOLDER-01**: Folder watch / auto-sync (Android FileObserver + MediaStore sync; iOS impossible; UX redesign); post-v1
 - [ ] **WIDGET-01**: Wear OS / iOS widgets / CarPlay (separate native modules; post-v1.0); post-v1
 - [ ] **SOCIAL-01**: OAuth social login (email/password only for v1; post-v1 community features); post-v1
@@ -74,35 +74,34 @@
 
 ### Traceability
 
-| Requirement | Phase   | Status  |
-| ----------- | ------- | ------- |
-| FOUND-01    | Phase 0 | Complete |
-| FOUND-02    | Phase 0 | Complete |
-| FOUND-03    | Phase 0 | Complete |
-| FOUND-04    | Phase 0 | Complete |
-| FOUND-05    | Phase 1 | Pending |
-| FOUND-05    | Phase 1 | Pending |
-| FOUND-06    | Phase 1 | Pending |
-| FOUND-07    | Phase 2 | Pending |
-| FOUND-08    | Phase 2 | Pending |
-| PLAY-01     | Phase 1 | Pending |
-| PLAY-02     | Phase 1 | Pending |
-| PLAY-03     | Phase 1 | Pending |
-| PLAY-04     | Phase 1 | Pending |
-| PLAY-05     | Phase 1 | Pending |
-| PLAY-06     | Phase 2 | Pending |
-| LIB-01      | Phase 2 | Pending |
-| LIB-02      | Phase 2 | Pending |
-| LIB-03      | Phase 2 | Pending |
-| THEME-01    | Phase 1 | Pending |
-| THEME-02    | Phase 1 | Pending |
-| THEME-03    | Phase 1 | Pending |
-| STATE-01    | Phase 1 | Pending |
-| STATE-02    | Phase 1 | Pending |
+| Requirement | Phase | Status  |
+| ----------- | ----- | ------- |
+| FOUND-01    | Phase 1 | Complete |
+| FOUND-02    | Phase 1 | Complete |
+| FOUND-03    | Phase 1 | Complete |
+| FOUND-04    | Phase 1 | Complete |
+| FOUND-05    | Phase 2 | Complete |
+| FOUND-06    | Phase 6 | Pending |
+| FOUND-07    | Phase 9 | Pending |
+| FOUND-08    | Phase 10 | Pending |
+| PLAY-01     | Phase 2 | Complete |
+| PLAY-02     | Phase 3 | Pending |
+| PLAY-03     | Phase 5 | Pending |
+| PLAY-04     | Phase 4 | Pending |
+| PLAY-05     | Phase 4 | Pending |
+| PLAY-06     | Phase 5 | Pending |
+| LIB-01      | Phase 7 | Pending |
+| LIB-02      | Phase 8 | Pending |
+| LIB-03      | Phase 7 | Pending |
+| THEME-01    | Phase 11 | Pending |
+| THEME-02    | Phase 11 | Pending |
+| THEME-03    | Phase 11 | Pending |
+| STATE-01    | Phase 5 | Pending |
+| STATE-02    | Phase 3 | Pending |
 
-**Coverage:** v1 requirements: 24 total; Mapped to phases: 24; Unmapped: 0 ✓
+**Coverage:** v1 requirements: 22 total; Mapped to phases: 22; Unmapped: 0 ✓
 
 ---
 
 **Requirements defined:** 2026-12-15  
-**Last updated:** 2026-12-15 after initialization
+**Last updated:** 2026-12-20 after roadmap restructure to 12 fine phases
