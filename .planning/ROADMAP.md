@@ -28,7 +28,7 @@
 ## Phases
 
 - [x] **Phase 1: Foundation** - Repo scaffold + Theme Engine + DB Setup (executed; verification gaps open)
-- [x] **Phase 2: Audio Playback Core** - RNTP v4.1.2 setup and single-track playback (completed 2026-12-22)
+- [ ] **Phase 2: Audio Playback Core** - RNTP v4.1.2 setup and single-track playback (executed; verification gaps open)
 - [ ] **Phase 3: Background Audio & Lock Screen Controls** - Background playback and system media controls
 - [ ] **Phase 4: Audio Focus & Headset Gestures** - Interruption handling and custom headset actions
 - [ ] **Phase 5: Queue Persistence, Playback State & Speed** - Survive app kill and control playback rate
@@ -77,7 +77,7 @@
 
 **Requirements**: FOUND-05, PLAY-01
 
-**Status**: Executed (4/4 plans, 4/4 summaries) — awaiting verification
+**Status**: Executed (4/4 plans, 4/4 summaries) — verification `gaps_found` (26/31 must-haves); gap closure required
 
 **Success Criteria** (what must be TRUE):
 
@@ -320,7 +320,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 | ----- | -------------- | ------ | --------- |
 | 1. Foundation | 4/4 | Executed — verification gaps | - |
-| 2. Audio Playback Core | 4/4 | Complete | 2026-12-22 |
+| 2. Audio Playback Core | 4/4 | Executed — verification gaps | - |
 | 3. Background Audio & Lock Screen Controls | 0/TBD | Not started | - |
 | 4. Audio Focus & Headset Gestures | 0/TBD | Not started | - |
 | 5. Queue Persistence, Playback State & Speed | 0/TBD | Not started | - |
