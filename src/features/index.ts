@@ -46,8 +46,16 @@ export {
 
 /**
  * WatermelonDB schema tables and model types for library features.
+ * Table names are type-only re-exports so runtime imports of this barrel do
+ * not load the WatermelonDB schema module.
  */
-export {Song, Artist, Album, Playlist, PlaylistSong} from '../core/database';
+export type {
+  Song,
+  Artist,
+  Album,
+  Playlist,
+  PlaylistSong,
+} from '../core/database';
 export type {
   SongModel,
   ArtistModel,
@@ -57,13 +65,38 @@ export type {
 } from '../core/database';
 
 /**
- * usePlayer — playback control hook exposed by the audio feature.
- * Consumers import `usePlayer` from this barrel; the hook implementation is
- * provided by the audio feature module once playback wiring lands.
- *
- * usePlayer public surface: play/pause, seek, next, previous, and playback
- * metadata updates.
+ * Audio feature public API: playback state, service actions, message keys,
+ * sample metadata, time formatting, and the `usePlayer` control hook.
+ * `usePlayer` exposes play/pause, seek, format load, retry, and reload actions
+ * backed by the shared playback store.
  */
+export {usePlayer} from './audio';
+export {
+  setupPlayback,
+  usePlaybackStore,
+  selectIsPlaying,
+  selectIsBlockingError,
+  SAMPLE_TRACKS,
+  DEFAULT_SAMPLE_FORMAT,
+  audioMessages,
+  getMessage,
+  errorMessageKeys,
+  formatLabelKeys,
+  formatAccessibilityLabelKeys,
+  formatTime,
+} from './audio';
+export type {
+  UsePlayerResult,
+  PlaybackStoreState,
+  SampleFormat,
+  PlaybackStatus,
+  SetupState,
+  PlaybackErrorCode,
+  PlaybackError,
+  SampleTrack,
+  PlaybackTrack,
+  AudioMessageKey,
+} from './audio';
 
 /**
  * useLibrary — library browsing hook exposed by the library feature.

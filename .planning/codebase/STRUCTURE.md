@@ -52,7 +52,7 @@ oxplayer/
 │   │   │   ├── services/   # scanner.ts, metadata.ts, autoTagger.ts, artwork.ts
 │   │   │   └── types.ts
 │   │   │
-│   │   ├── playback/       # RNTP wrapper, queue, EQ
+│   │   ├── audio/          # RNTP wrapper, queue, EQ
 │   │   │   ├── hooks/      # usePlayer, useQueue, useEqualizer
 │   │   │   ├── services/   # trackPlayer.ts, background.ts, notifications.ts
 │   │   │   └── types.ts
@@ -135,7 +135,7 @@ oxplayer/
 - Business logic: hooks, services, types
 - Strict rule: MUST NOT import from `ui/`
 - Each feature module is independently testable and swappable
-- Sub-modules: library, playback, playlists, lyrics, stats, monetization
+- Sub-modules: library, audio, playlists, lyrics, stats, monetization
 
 **`src/ui/variants/default/`:**
 
@@ -193,7 +193,7 @@ oxplayer/
 
 **Core Logic:**
 
-- `src/features/playback/services/trackPlayer.ts` — RNTP v4 wrapper
+- `src/features/audio/player.tsx` — RNTP v4 wrapper
 - `src/core/database/schema.ts` — WatermelonDB schema (50+ columns)
 - `src/core/storage/mmkv.ts` — MMKV instance + keys
 - `src/features/library/services/scanner.ts` — Recursive scan + MediaStore hybrid

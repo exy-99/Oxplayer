@@ -36,7 +36,7 @@
 - Purpose: Business logic — pure hooks, services, types. ZERO UI imports.
 - Contains:
   - `library/` — Scanning, metadata (jsmediatags), search (Fuse.js), auto-tagger (MusicBrainz), artwork (MusicBrainz/Last.fm cache)
-  - `playback/` — RNTP wrapper, queue, EQ hooks (usePlayer, useQueue, useEqualizer), background service config, notifications
+  - `audio/` — RNTP wrapper, queue, EQ hooks (usePlayer, useQueue, useEqualizer), background service config, notifications
   - `playlists/` — Smart playlists, import/export (M3U/PLS/JSON), Magic Mix rule engine
   - `lyrics/` — LRC parse + fetch (LrcLib, Genius, local), synced highlight
   - `stats/` — Local stats (play count, skip count, total time), Last.fm scrobbling offline queue
@@ -60,7 +60,7 @@
 **Import → Scan → Play → Background → Resume:**
 
 1. **User imports files** via `react-native-document-picker` → `src/features/library/services/importer.ts` → `jsmediatags` reads ID3 → WatermelonDB bulk insert → `src/core/storage/mmkv.ts` saves queue position + volume
-2. **Playback start** → `src/features/playback/services/trackPlayer.ts` → `react-native-track-player` v4.1.2 → background service → notification → lock screen → headset buttons
+2. **Playback start** → `src/features/audio/player.tsx` → `react-native-track-player` v4.1.2 → background service → notification → lock screen → headset buttons
 3. **Queue management** → Zustand store + MMKV persistence → `useQueue` hook → UI updates via `QueueDrawer`
 4. **App background/foreground** → AppState listener → RNTP event handlers → playback state survives home button, lock screen, headset disconnect
 5. **Search** → Fuse.js fuzzy match against `search_text` virtual column in WatermelonDB → FlatList renders results
@@ -75,13 +75,13 @@
 
 ## Key Abstractions
 
-**`usePlayer` hook** (`src/features/playback/hooks/usePlayer.ts`):
+**`usePlayer` hook** (`src/features/audio/usePlayer.ts`):
 
 - Purpose: RNTP player control (play/pause/seek/rate), event handlers, queue management
 - Pattern: Custom React hook exposing player controls and state
 - Depends on: `react-native-track-player` v4.1.2 API
 
-**`useQueue` hook** (`src/features/playback/hooks/useQueue.ts`):
+**`useQueue` hook** (`src/features/audio/hooks/useQueue.ts`):
 
 - Purpose: Queue state (track list, position, shuffle/repeat), MMKV persistence
 - Pattern: Zustand store wrapped as React hook

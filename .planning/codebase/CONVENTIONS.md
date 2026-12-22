@@ -7,7 +7,7 @@
 - **Service modules:** `kebab-case.ts` (e.g., `metadata.ts`, `scanner.ts`, `autoTagger.ts`, `artwork.ts`)
 - **React components:** `PascalCase.tsx` (e.g., `SongRow.tsx`, `NowPlayingScreen.tsx`, `ArtistAvatar.tsx`, `QueueDrawer.tsx`, `MiniPlayer.tsx`, `Scrubber.tsx`, `EqualizerScreen.tsx`, `LyricsScreen.tsx`, `SearchScreen.tsx`, `SettingsScreen.tsx`, `CarModeScreen.tsx`)
 - **Hooks:** `camelCase.ts` prefixed with `use` (e.g., `usePlayer.ts`, `useQueue.ts`, `useEqualizer.ts`, `useArtists.ts`, `useAlbums.ts`, `useSongs.ts`, `useSearch.ts`, `useLibrary.ts`, `useArtists.ts`, `useAlbums.ts`, `useSongs.ts`, `useSearch.ts`)
-- **Types:** `types.ts` per module (e.g., `src/features/playback/types.ts`, `src/features/library/types.ts`)
+- **Types:** `types.ts` per module (e.g., `src/features/audio/types.ts`, `src/features/library/types.ts`)
 - **Hook files:** Always named the same as the hook they export (e.g., `usePlayer.ts` exports `usePlayer`)
 - **Test files:** `.test.tsx` or `.test.ts`; collocated with source when simple, in `__tests__/` for stock RN tests
 - **Configuration:** `.xxxrc.js` or `.xxx.json` (e.g., `.eslintrc.js`, `.prettierrc.js`, `tsconfig.json`)
