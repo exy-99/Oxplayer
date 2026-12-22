@@ -38,6 +38,11 @@ export {default as ThemedCard} from '../../../core/theme/primitives/ThemedCard';
 export {default as ThemedIcon} from '../../../core/theme/primitives/ThemedIcon';
 
 /**
+ * Temporary themed debug player screen (Phase 2).
+ */
+export {DebugPlayerScreen} from './screens/DebugPlayerScreen';
+
+/**
  * Feature public API consumed by screens in this variant.
  */
 export * from '../../../features';
