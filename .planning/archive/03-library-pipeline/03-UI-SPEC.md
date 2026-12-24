@@ -76,7 +76,7 @@ Phase 3 contract: **4 sizes, 2 weights**. The full 9-token scale in design.md §
 
 - Source mapping: Caption/Meta ← design.md §4.1 `caption` (12/16 400); Body ← `body` (15/22 400); Heading ← `headline` (18/24 600); Display ← `title` (24/30 600). design.md's intermediate emphasis weight for `bodyStrong` row titles, `label` buttons/segmented/chips, and `time` durations maps to weight 600 in Phase 3; `time` uses tabular numerals (`fontVariant: ['tabular-nums']`). `micro` tab labels and the Now Playing `display` role are deferred to Phase 4 / the design-system full scale; Phase 3 does not introduce extra sizes or weights.
 - Labels: primary/secondary button labels use Body 15/22 weight 600; segmented, tab, and chip labels use Caption 12/16 weight 600; row titles and artist/album/folder names use Body 15/22 weight 600.
-- No all-caps text in chrome; no eyebrows; no second typeface; no weight beyond 400/600; no weight 700.
+- No all-caps text in chrome; no eyebrows; no second typeface; no weight beyond 400/600; no bold weight beyond 600.
 - Titles: one line, `ellipsizeMode="tail"`. File paths: one line, `ellipsizeMode="middle"`. Artist · Album secondary line: one line, tail (design.md §4.2).
 - Rows use `minHeight`, never fixed `height`, except the `getItemLayout` derived row height (design.md §12.3): `rowHeight = 72 * clamp(fontScale, 1, 1.55)`.
 - Durations `m:ss` under one hour, `h:mm:ss` above; never `0:03:42`. Counts with locale separators ("1,204 songs") (design.md §4.3).

@@ -34,17 +34,17 @@ Users can build and enjoy a curated local music library with intelligent feature
 
 - [Banner ads — deferred] — No ads in v1; matches MIT open-source mission and AGENTS.md invariants ("no telemetry by default", "privacy-first; attracts privacy-conscious users/contributors")
 - [IAP / paywall — deferred to post-v1] — Freemium gate deferred; v1 is fully free & open source
-- [Lossless format support (FLAC, ALAC, WAV, DSD, OGG, Opus — Phase 2)] — MVP supports MP3/AAC/FLAC via jsmediatags
-- [10-band parametric EQ (Phase 2)] — Native audio bridge feasibility spike; not v1 scope
-- [Gapless playback (Phase 2)] — RNTP v4 queue behavior + Auxio concepts; verify by codec/device; post-v1
-- [Auto-tagging & artwork fetch beyond MusicBrainz (Phase 2)] — MusicBrainz API + custom matcher; pluggable fetchers; post-v1
-- [Synced lyrics auto-fetch (Phase 3)] — LrcLib API integration; post-v1
-- [Smart playlists (Phase 3)] — Rule DSL + WatermelonDB queries; post-v1
-- [Dynamic theming / AMOLED theme beyond basic variant (Phase 3)] — `react-native-image-colors` extracts accent from art; post-v1
-- [Car mode (Phase 3+)] — Large targets, voice intent, auto-launch on BT; post-v1
-- [OAuth login (Phase 4+)] — Email/password sufficient for v1; social login deferred
-- [Video posts, real-time chat (Phase 4+)] — High complexity, not core to community value; post-v1
-- [Mobile app (Phase 4+)] — Web-first; mobile later; post-v1
+- [Lossless format support (FLAC, ALAC, WAV, DSD, OGG, Opus — post-v1)] — MVP supports MP3/AAC/FLAC via jsmediatags
+- [10-band parametric EQ (post-v1)] — Native audio bridge feasibility spike; not v1 scope
+- [Gapless playback (post-v1)] — RNTP v4 queue behavior + Auxio concepts; verify by codec/device; post-v1
+- [Auto-tagging & artwork fetch beyond MusicBrainz (post-v1)] — MusicBrainz API + custom matcher; pluggable fetchers; post-v1
+- [Synced lyrics auto-fetch (post-v1)] — LrcLib API integration; post-v1
+- [Smart playlists (post-v1)] — Rule DSL + WatermelonDB queries; post-v1
+- [Dynamic theming / AMOLED theme beyond basic variant (post-v1)] — `react-native-image-colors` extracts accent from art; post-v1
+- [Car mode (post-v1)] — Large targets, voice intent, auto-launch on BT; post-v1
+- [OAuth login (post-v1)] — Email/password sufficient for v1; social login deferred
+- [Video posts, real-time chat (post-v1)] — High complexity, not core to community value; post-v1
+- [Mobile app (post-v1)] — Web-first; mobile later; post-v1
 
 ## Context
 
